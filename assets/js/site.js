@@ -1,4 +1,4 @@
-import { requestUrl, PRICE, SHARE, SECOND, FOR, KIND, SERVICE, OOH, POISON, WARDEN, VETS, AREAS } from './data.js';
+import { requestUrl, PRICE, SHARE, SECOND, FOR, KIND, SERVICE, TERMS, OOH, POISON, WARDEN, VETS, AREAS } from './data.js';
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const img = f => `assets/img/${f}.webp`, tel = p => 'tel:' + p.replace(/\D/g, '');
@@ -36,7 +36,6 @@ function show(pop) {
   if (!face.src.endsWith(img(k))) face.src = img(k);
   face.alt = K.alt; name.value = pet().name; name.placeholder = K.a.replace('your', 'Your') + '’s name';
   if (pop) hop();
-  $('#offer').textContent = k === 'dog' ? `${money(PRICE)} a walk, visit or puppy class.` : `${money(PRICE)} a visit, any day of the year.`;
   words(); tiles();
 }
 $('#kinds').insertAdjacentHTML('beforeend', Object.entries(KIND).map(([k, v]) =>
@@ -46,18 +45,13 @@ name.oninput = () => { pet().name = name.value; save(); words(); };
 name.onkeydown = e => { if (e.key === 'Enter') { name.blur(); $('#grid').scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
 document.fonts?.load('700 100px Sora').then(fit); document.fonts?.ready.then(fit);
 
-/* ---------- where each £13 goes ---------- */
-$$('[data-price]').forEach(e => { e.textContent = money({ all: PRICE, share: SHARE, us: PRICE - SHARE }[e.dataset.price]); });
-$('#coins').innerHTML = Array.from({ length: Math.round(PRICE) }, (_, i) => `<i${i < SHARE ? '' : ' class="us"'}></i>`).join('');
-$('#coins').parentNode.style.cssText = `--n:${Math.round(PRICE)};--a:${SHARE};--b:${PRICE - SHARE}`;
-
 /* ---------- the services for that pet ---------- */
 const line = (s, k = me.kind) => typeof s === 'string' ? s : s[k];
 function tiles() {
   const L = FOR[me.kind], N = L.length, X = (4 - (N + 1) % 4) % 4;                                                                     // X tiles go double so that whole rows are filled, 2 across on a phone and 4 on a desktop
   $('#grid').innerHTML = L.map((id, i) => {
     const s = SERVICE[id], w = i === 0 || (i === N - 1 && N % 2 === 0) ? ' wide' : i >= N - X ? ' wider' : '';
-    return `<a class="tile${w}${s.dark ? ' dark' : ''}" href="#${id}" style="--c:${s.c}"><div><h2>${s.n}</h2><p>${line(s.s)}</p>${s.u ? `<em>${money(PRICE)} <small>${s.u}</small></em>` : ''}</div><img src="${img(me.kind + '-' + id)}" width="640" height="640" alt="" loading="lazy" decoding="async"></a>`;
+    return `<a class="tile${w}${s.dark ? ' dark' : ''}" href="#${id}" style="--c:${s.c}"><div><h2>${s.n}</h2><p>${line(s.s)}</p><span class="go">${s.b}</span></div><img src="${img(me.kind + '-' + id)}" width="640" height="640" alt="" loading="lazy" decoding="async"></a>`;
   }).join('');
 }
 
@@ -72,7 +66,7 @@ const WHO = [{ id: 'area', t: 'area', q: 'Where are you?' }, { id: 'note', t: 'l
 const REACH = requestUrl ? [{ id: 'email', t: 'email', q: 'Email', auto: 'email' }] : [];
 const PHONE = { id: 'phone', t: 'tel', q: 'Phone', auto: 'tel', opt: true };
 const ASK = { id: 'type', t: 'text', q: 'What kind of pet?', p: 'Guinea pig, parrot, tortoise', only: 'other', pet: true };
-const JOIN = { n: 'Work with us', c: '#f3f3f0', f: [
+const JOIN = { n: 'Work with us', d: `Look after pets on your own estate and keep ${money(SHARE)} of every ${money(PRICE)}.`, c: '#f3f3f0', f: [
   { id: 'do', t: 'many', q: 'What do you do?', k: 'I can', o: ['Walk dogs', 'Visit pets', 'Teach puppies'] }, { id: 'area', t: 'area', q: 'Where are you based?' },
   { id: 'ins', t: 'one', q: 'Are you insured?', k: 'Insured', o: ['Yes', 'Not yet'] }, { id: 'dbs', t: 'one', q: 'Do you have a DBS check?', k: 'DBS check', o: ['Yes', 'Not yet'] },
   { id: 'note', t: 'long', q: 'Your experience with animals', opt: true }, { id: 'who', t: 'text', q: 'Your name', auto: 'name' }, ...REACH, PHONE] };
@@ -91,7 +85,7 @@ function form(which) {
   const pair = F.some(f => f.id === 'from'), out = [];
   F.forEach(f => { if (pair && f.id === 'from') out.push(`<div class="two">${field(f)}${field(F.find(x => x.after === 'from'))}</div>`); else if (!(pair && f.after)) out.push(field(f)); });
   sheet.innerHTML = head(join ? s.n : `${s.v} ${called()}`, join ? 'dog-walk' : me.kind + '-' + id, s) +
-    `<form class="body" id="form" novalidate>${out.join('')}</form>` + (join ? '<div class="bar"><button class="btn" form="form">Send</button><p>We’ll reply by email.</p></div>'
+    `<form class="body" id="form" novalidate>${s.d ? `<p class="what">${s.d}</p>` : ''}${out.join('')}${TERMS[id] ? `<ul class="terms">${TERMS[id].map(t => `<li>${t}</li>`).join('')}</ul>` : ''}</form>` + (join ? '<div class="bar"><button class="btn" form="form">Send</button><p>We’ll reply by email.</p></div>'
       : '<div class="bar sum"><div id="cost" aria-live="polite"></div><button class="btn" form="form">Send request</button><p>Nothing’s booked until you’ve met us.</p></div>');
   const form = $('#form');
   form.oninput = e => { const n = e.target.name, w = e.target.closest('.f'); w?.classList.remove('bad'); $('.err', w)?.setAttribute('hidden', ''); react(); keep(n); };
