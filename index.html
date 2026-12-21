@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MK Pets</title>
+<meta name="claude:search" content="MK Pets is a pet services website for Milton Keynes. People pick a dog, cat, rabbit or other pet, type its name on a 3D food bowl, then ask for walks, grooming, training, home visits, overnight care or a pet taxi, and find the nearest vet or emergency vet. Bright flat colour, large Sora type and furry 3D animals.">
+<meta name="description" content="Dog walking, grooming, training, home visits, overnight care, pet taxis and vets in Milton Keynes.">
+<link rel="canonical" href="https://2413003.github.io/mkpets/">
+<meta property="og:type" content="website"><meta property="og:title" content="MK Pets"><meta property="og:description" content="Dog walking, grooming, training, home visits, overnight care, pet taxis and vets in Milton Keynes."><meta property="og:image" content="https://2413003.github.io/mkpets/assets/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dff23a">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/dog.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module" src="assets/js/site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./" aria-label="MK Pets home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M14 38.5C14 27 22.4 19 33.6 19C35 19 36.3 19.1 37.6 19.3L48.6 7.7C50.3 5.5 52.9 5.9 53.7 8.5C55.6 14.8 56.5 22.3 56 29.6C56.3 32.4 56.5 35.4 56.5 38.5C56.5 50.2 47.4 58.5 35.2 58.5C23 58.5 14 50.2 14 38.5Z"/><path fill="currentColor" stroke="var(--pet)" stroke-width="3" stroke-linejoin="round" d="M28.6 17.2C21.3 12.4 10.9 14.3 6.4 22.7C2.9 29.3 2.2 37.9 4 44.2C5.4 49 11.5 49.5 14.3 45.2C18.3 39 18.7 31.5 23.6 26.6C26.4 23.8 31.6 21.5 28.6 17.2Z"/><circle fill="var(--pet)" cx="28.5" cy="37.5" r="3.2"/><circle fill="var(--pet)" cx="43.5" cy="37.5" r="3.2"/><path fill="var(--pet)" d="M31.9 45.6C31.5 43.9 33.5 43.2 36 43.2S40.5 43.9 40.1 45.6C39.7 47.5 37.7 49.2 36 49.2S32.3 47.5 31.9 45.6Z"/></svg><b>MK Pets</b></a>
+  <a class="sos" href="#vets">Emergency vet</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="say">
+    <h1>What <span id="do">does</span> <span id="who">your dog</span> need?</h1>
+    <fieldset class="kinds" id="kinds"><legend class="sr">Your pet</legend></fieldset>
+  </div>
+  <div class="pic" id="pic">
+    <img id="pet" src="assets/img/dog.webp" width="1200" height="1200" alt="A brown and white dog sitting behind a white food bowl" fetchpriority="high">
+    <img id="blink" width="1200" height="1200" alt="" aria-hidden="true" hidden>
+    <label class="bowl"><span class="sr">Your pet’s name</span><input id="name" maxlength="28" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Your dog’s name"></label>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Services">
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="ways">
+  <ul class="wrap">
+    <li>Meet us first.</li>
+    <li>Agree a price first.</li>
+    <li>Get a photo every time.</li>
+  </ul>
+</section>
+
+<section class="wrap crew">
+  <h2>Good with animals?</h2>
+  <a class="btn" href="#join">Work with MK Pets</a>
+</section>
+</main>
+
+<footer class="wrap foot"><span>MK Pets, Milton Keynes</span><a href="#" data-contact>Contact</a><a href="https://www.openstreetmap.org/copyright">Area data © OpenStreetMap</a></footer>
+
+<dialog id="sheet" aria-labelledby="st"></dialog>
+<noscript><p class="wrap">MK Pets offers dog walking, grooming, training, home visits, overnight care and pet taxis in Milton Keynes. Turn on JavaScript to send a request. Emergency vet at night, at weekends and on bank holidays: Vets Now, 01908 590944.</p></noscript>
+</body>
+</html>
