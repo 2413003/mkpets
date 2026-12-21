@@ -1,19 +1,18 @@
 // MK Pets settings. Most changes to the site happen in this file.
 
-// REQUESTS
-// Blank = "Send request" writes an email to the MK contact address, ready for the person to send.
-// Or paste a form service address (Formspree, a Supabase function...) and requests post there instead, as JSON:
-// subject, email, message.
-export const requestUrl = '';
+// BOOKINGS
+// Where they are kept: the Supabase project that supabase/booking.sql was run in, and its publishable key (made to be public).
+export const db = { url: '', key: '' };
 
 // PRICE
 // One price for everything: an hour's group walk, 30 minutes alone, a 30-minute visit or a puppy class.
 // SHARE is the part of it that goes to the neighbour who does the work. SECOND is what a second dog on the same walk costs, as a part of the price.
+// The database has the same numbers in its settings table, and refuses a booking if the two disagree.
 // Prices never show on the homepage. They appear once someone opens a service, beside the button.
-export const PRICE = 13, SHARE = 10, SECOND = 0.5;
+export const PRICE = 13, SHARE = 10, SECOND = 0.5, CLASSES = 6;
 
 // SERVICES, in the order they appear for each kind of pet. Remove one here to take it off the site.
-// Not offered yet, but ready to add back: groom, night (overnight care) and taxi.
+// Pictures for grooming, overnight care and a pet taxi are in assets/img too, if you ever offer them.
 export const FOR = { dog: ['walk', 'home', 'train', 'vets'], cat: ['home', 'vets'], rabbit: ['home', 'vets'], other: ['home', 'vets'] };
 
 // n name · a how the headline puts it · c page colour · up how far to lift the picture on a phone, in pixels
@@ -24,39 +23,14 @@ export const KIND = {
   other: { n: 'Other', a: 'your pet', c: '#8fd0ff', up: 44, alt: 'A guinea pig sitting behind a white bowl of hay' }
 };
 
-const day = { id: 'day', t: 'date', q: 'Which day?', k: 'Day' }, time = { id: 'time', t: 'many', q: 'What time suits you?', k: 'Time', o: ['Morning', 'Midday', 'Afternoon', 'Evening'] };
-const size = { id: 'size', t: 'one', q: 'What size?', o: ['Small', 'Medium', 'Large'], only: 'dog', pet: true };
-
-// n name · s the line under it on the homepage · b its button · d what it is, at the top of its form · u what £13 buys, as in "£13 a walk" · v the verb in "Walk Biscuit" · e how the request email says it · c colour
-// f what we ask: q the question, k its short name in the email, o the choices, t the kind of answer, tip a line shown once that choice is picked
-// not: choices to hide, as not: ['walk', 'An hour in a group', ['Sat', 'Sun']] hides the weekend for group walks
+// n name · s the line under it on the homepage · b its button · d what it is, at the top of its form · v the verb in "Walk Biscuit" · w what one is called · c colour
+// t what goes with the price, at the foot of the form
+const deal = ['Same price every day, Christmas included.', `£${SHARE} of every £${PRICE} goes to your neighbour.`];
 export const SERVICE = {
-  walk: { n: 'Walks', s: 'An hour out with the neighbours’ dogs', b: 'Book a walk', u: 'a walk', v: 'Walk', e: 'walks', c: '#c9efad', f: [
-    { id: 'walk', t: 'one', q: 'Which walk?', k: 'Walk', o: ['An hour in a group', '30 minutes alone'], tip: {
-      'An hour in a group': 'Up to four local dogs, between 10 and 3. Starts when three have joined. Until then, walks are 30 minutes alone.', '30 minutes alone': 'Any day, weekends too.' } },
-    { id: 'days', t: 'many', q: 'Which days each week?', k: 'Days', o: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], not: ['walk', 'An hour in a group', ['Sat', 'Sun']] },
-    { id: 'time', t: 'many', q: 'What time suits you?', k: 'Time', o: ['Morning', 'Midday', 'Afternoon'] }, size] },
-  groom: { n: 'Grooming', s: { dog: 'Bath, trim and nails', cat: 'Brushing and nails', rabbit: 'Brushing and nails', other: 'Brushing and nails' }, b: 'Book a groom', v: 'Groom', e: 'grooming', c: '#a9dcff', f: [
-    { id: 'what', t: 'many', q: 'What’s needed?', k: 'Needs', o: { dog: ['Full groom', 'Bath and brush', 'Nails'], cat: ['Brushing', 'Nails'], rabbit: ['Brushing', 'Nails'], other: ['Brushing', 'Nails'] } }, size, day, time] },
-  train: { n: 'Puppy class', s: 'Good habits from the start', b: 'Book a place', d: 'Six classes, an hour each, with up to eight puppies.', u: 'a class', v: 'Teach', e: 'a place in a puppy class', c: '#ffc9a3', f: [
-    { id: 'age', t: 'one', q: 'How old is your puppy?', k: 'Age', o: ['Under 3 months', '3 to 6 months'] },
-    { id: 'when', t: 'many', q: 'When suits you?', k: 'Time', o: ['Weekday evenings', 'Weekends'] }] },
-  home: { n: 'Home visits', s: 'A familiar face while you’re away', b: 'Book a visit', d: '30 minutes each time, for up to three pets.', u: 'a visit', v: 'Visit', e: 'home visits', c: '#ffe07a', f: [
-    { id: 'visits', t: 'one', q: 'Visits a day', o: ['1', '2', '3'] },
-    { id: 'from', t: 'date', q: 'First day' }, { id: 'to', t: 'date', q: 'Last day', after: 'from' }] },
-  night: { n: 'Overnight care', s: 'A sitter stays at your home', b: 'Book a stay', v: 'Stay with', e: 'overnight care', c: '#2c2a6e', dark: true, f: [
-    { id: 'from', t: 'date', q: 'First night' }, { id: 'to', t: 'date', q: 'Last night', after: 'from' }] },
-  taxi: { n: 'Pet taxi', s: 'To the vet and back', b: 'Book a ride', v: 'Drive', e: 'a pet taxi', c: '#d3c8ff', f: [
-    { id: 'to', t: 'text', q: 'Where to?', k: 'To', p: 'Vet, groomer, a friend' },
-    { id: 'way', t: 'one', q: 'There and back?', k: 'Trip', o: ['There and back', 'One way'] }, day, { id: 'at', t: 'time', q: 'Pick-up time' }, size] },
+  walk: { n: 'Walks', s: 'An hour out with the neighbours’ dogs', b: 'Book a walk', v: 'Walk', w: 'walk', c: '#c9efad', t: deal },
+  train: { n: 'Puppy class', s: 'Good habits from the start', b: 'Book a place', d: 'Six classes, an hour each, with up to eight puppies.', v: 'Teach', w: 'class', c: '#ffc9a3', t: [`£${SHARE} of every £${PRICE} goes to the trainer.`] },
+  home: { n: 'Home visits', s: 'A familiar face while you’re away', b: 'Book a visit', d: '30 minutes each time, for up to three pets.', v: 'Visit', w: 'visit', c: '#ffe07a', t: deal },
   vets: { n: 'Vets', s: 'Near you, day or night', b: 'Find a vet', c: '#c2efe1' }
-};
-
-// What goes with the price, at the foot of each form.
-export const TERMS = {
-  walk: ['Same price every day, Christmas included.', 'Pay on Fridays for the walks you had.', 'Free to cancel until 6pm the day before.', `£${SHARE} of every £${PRICE} goes to your neighbour.`],
-  home: ['Same price every day, Christmas included.', 'Pay on Fridays for the visits you had.', 'Free to cancel until 6pm the day before.', `£${SHARE} of every £${PRICE} goes to your neighbour.`],
-  train: [`£${SHARE} of every £${PRICE} goes to the trainer.`]
 };
 
 // EMERGENCIES, checked 21 December 2026 on each service's own website.
