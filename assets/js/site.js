@@ -141,8 +141,11 @@ function mail(subject, body) {
 async function post(subject, body) {
   const b = $('.bar .btn'), t = b.textContent; b.disabled = true; b.textContent = 'Sending';
   try {
-    const r = await fetch(requestUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ subject, email: got('email'), message: body }), signal: AbortSignal.timeout(20000) });
-    if (!r.ok) throw 0; finish('Sent.', '<p>We’ll reply by email.</p>');
+    const fs = requestUrl === 'formsubmit', email = got('email');
+    const r = await fetch(fs ? 'https://formsubmit.co/ajax/' + address() : requestUrl, { method: 'POST', referrerPolicy: 'origin', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(fs ? { email, message: body, _subject: subject, _template: 'box', _captcha: 'false' } : { subject, email, message: body }), signal: AbortSignal.timeout(30000) });
+    if (!r.ok) throw 0;
+    if (fs) { const j = await r.json(); if (String(j.success) !== 'true' && !/activation/i.test(j.message || '')) throw 0; }
+    finish('Sent.', '<p>We’ll reply by email.</p>');
   } catch (e) { b.disabled = false; b.textContent = t; mail(subject, body); }
 }
 

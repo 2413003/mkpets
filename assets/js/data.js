@@ -1,10 +1,12 @@
 // MK Pets settings. Most changes to the site happen in this file.
 
 // REQUESTS
-// Blank = "Send request" writes an email to the MK contact address, ready for the person to send.
+// 'formsubmit' = "Send request" sends it from the page to the MK contact address through FormSubmit (formsubmit.co), which emails it on. It is free and
+// has no account. The first request makes FormSubmit send an "Activate Form" link, and it holds requests until that is clicked.
+// Blank = the page writes an email for the person to send themselves, which is also what happens if a request can't be sent.
 // Or paste a form service address (Formspree, a Supabase function...) and requests post there instead, as JSON:
 // subject, email, message.
-export const requestUrl = '';
+export const requestUrl = 'formsubmit';
 
 // PRICE
 // One price for everything: an hour's group walk, 30 minutes alone, a 30-minute visit or a puppy class.

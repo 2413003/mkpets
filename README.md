@@ -9,7 +9,7 @@ Nearly everything is in `assets/js/data.js`:
 - **Price:** `PRICE` is the one price for everything, `SHARE` is the part that goes to the neighbour who does it, `SECOND` is what a second dog costs as a part of the price. The page works out every total from these. No price shows on the homepage, only once someone opens a service.
 - **Services:** `FOR` lists the services for each kind of pet. Remove one there to take it off the site. Grooming, overnight care and pet taxis are written but not offered: add `groom`, `night` or `taxi` to bring one back. They would show the same price, so give them their own first.
 - **Questions:** each service in `SERVICE` lists what the request form asks.
-- **Requests:** with `requestUrl` blank, a request opens the person's own email app, addressed to the MK contact address. Paste a form service address there and requests post to it instead.
+- **Requests:** `requestUrl: 'formsubmit'` sends each request from the page to the MK contact address through FormSubmit. The first one makes FormSubmit email an "Activate Form" link; requests are held until it is clicked. If a request can't be sent, the page offers the person's own email app instead.
 - **Vets:** `VETS` comes from the RCVS register. The emergency numbers above it were checked on each service's own site on 21 December 2026. Check them again now and then. For Vets Now, its own page gives 01908 590944 (used here) while the RCVS register gives 01908 509500, so ring it once to be sure.
 
 ## Before offering a service
